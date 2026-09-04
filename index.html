@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceramiche Liberati — Proposta strategica (uso interno)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#2E5E77;
+    --teal-light:#5C8CA0;
+    --mint:#EAF2EE;
+    --paper:#F5FAF8;
+    --ink:#1F3A46;
+    --ink-soft:#4C7A90;
+    --line:#C9DAD6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--mint);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    font-size:15.5px;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Poppins', sans-serif;
+    font-weight:500;
+    color:var(--teal);
+    margin:0;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 28px 80px;}
+
+  /* HEADER */
+  header{
+    background:var(--teal);
+    color:var(--mint);
+    padding:52px 28px 46px;
+  }
+  header .wrap{padding:0;max-width:920px;margin:0 auto;}
+  .kicker{margin-bottom:14px;}
+  .kicker img{height:40px;width:auto;display:block;}
+  header h1{
+    font-size:32px;
+    font-weight:400;
+    color:#FFFFFF;
+    max-width:640px;
+    line-height:1.3;
+  }
+  header p{
+    color:#CFE2DD;
+    max-width:560px;
+    margin-top:14px;
+    font-size:15px;
+    font-weight:300;
+  }
+
+  /* PACKAGE SUMMARY CARDS */
+  .packages{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:-34px;
+  }
+  .pkg-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-top:4px solid var(--teal);
+    padding:22px 24px;
+  }
+  .pkg-card.p2{border-top-color:var(--teal-light);}
+  .pkg-card .name{font-size:12.5px;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:4px;text-transform:uppercase;}
+  .pkg-card .price{font-size:28px;font-weight:500;color:var(--teal);}
+  .pkg-card .meta{margin-top:10px;font-size:13.5px;color:var(--ink-soft);}
+  .pkg-card .meta span{color:var(--ink);font-weight:500;}
+
+  /* SECTIONS */
+  section{margin-top:56px;}
+  .sec-head{
+    padding-bottom:12px;
+    margin-bottom:22px;
+    border-bottom:1px solid var(--line);
+  }
+  section.p2 .sec-head{border-bottom-color:var(--teal-light);}
+  .sec-head h2{
+    font-size:25px;
+    font-weight:500;
+    letter-spacing:-.01em;
+  }
+
+  .obiettivo{
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:640px;
+    margin-bottom:22px;
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:22px;
+    background:var(--paper);
+  }
+  th,td{
+    text-align:left;
+    padding:10px 14px;
+    border-bottom:1px solid var(--line);
+    font-size:14.5px;
+    font-weight:300;
+  }
+  th{
+    font-weight:500;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    letter-spacing:.03em;
+    border-bottom:1px solid var(--teal);
+  }
+  td:last-child, th:last-child{text-align:right;white-space:nowrap;}
+  tr.tot td{font-weight:500;border-top:1px solid var(--teal);border-bottom:none;}
+
+  ul.clean{list-style:none;margin:0;padding:0;}
+  ul.clean li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:9px;
+    font-size:14.5px;
+    font-weight:300;
+  }
+  ul.clean li::before{
+    content:"";
+    position:absolute;
+    left:0;top:9px;
+    width:6px;height:6px;
+    background:var(--teal);
+  }
+  section.p2 ul.clean li::before{background:var(--teal-light);}
+
+  .note{
+    margin-top:16px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    border-left:2px solid var(--line);
+    padding-left:12px;
+  }
+
+  /* COMPARISON TABLE */
+  .confronto th, .confronto td{text-align:center;}
+  .confronto th:first-child, .confronto td:first-child{text-align:left;}
+
+  /* SINTESI */
+  .sintesi{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+  }
+  .sintesi blockquote{
+    margin:0;
+    background:var(--paper);
+    padding:20px 22px;
+    font-family:'Poppins',sans-serif;
+    font-size:16px;
+    font-weight:300;
+    font-style:italic;
+    color:var(--ink);
+    border-left:3px solid var(--teal);
+  }
+  .sintesi blockquote.p2{border-left-color:var(--teal-light);}
+  .sintesi .label{
+    display:block;
+    font-style:normal;
+    font-weight:500;
+    font-size:12px;
+    letter-spacing:.03em;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+  }
+
+  .fase{margin-top:30px;}
+  .fase-num{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;height:26px;
+    background:var(--teal);
+    color:#FFFFFF;
+    font-size:13px;
+    font-weight:500;
+    margin-right:10px;
+  }
+  .fase h3{
+    display:inline;
+    font-size:16.5px;
+    font-weight:500;
+    vertical-align:middle;
+  }
+  .fase p{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:640px;
+    margin:10px 0 10px 36px;
+  }
+  .fase ul.clean{margin-left:36px;}
+  .appendice-nota{
+    margin-top:24px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    border-left:2px solid var(--line);
+    padding-left:12px;
+    max-width:640px;
+  }
+
+  footer{
+    margin-top:60px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    color:var(--ink-soft);
+  }
+
+  @media (max-width:640px){
+    .packages{grid-template-columns:1fr;}
+    .sintesi{grid-template-columns:1fr;}
+    header h1{font-size:25px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker"><img src="data:image/webp;base64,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" alt="Ceramiche Liberati"></div>
+    <h1>Proposta per la definizione strategica del nuovo sito</h1>
+    <p>SEO, ecommerce e sviluppo B2B. Prima di completare il restyling serve definire posizionamento, architettura e priorità. Due pacchetti, stesso impianto: il secondo aggiunge la parte clienti.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="packages">
+    <div class="pkg-card">
+      <div class="name">Pacchetto 1 · Fondamenta</div>
+      <div class="price">2.750 €</div>
+      <div class="meta"><span>55 ore stimate</span></div>
+    </div>
+    <div class="pkg-card p2">
+      <div class="name">Pacchetto 2 · Strategia clienti e conversione</div>
+      <div class="price">3.500 €</div>
+      <div class="meta"><span>70 ore stimate</span></div>
+    </div>
+  </div>
+
+  <!-- PACCHETTO 1 -->
+  <section>
+    <div class="sec-head">
+      <h2>Pacchetto 1 · Fondamenta</h2>
+    </div>
+    <p class="obiettivo">Definire cosa fare, perché farlo e in quale ordine: una direzione condivisa per SEO, ecommerce e B2B. Autonomo e funzionale anche senza il Pacchetto 2.</p>
+
+    <table>
+      <tr><th>Area</th><th>Ore stimate</th></tr>
+      <tr><td>Avvio (kickoff, accessi, allineamento)</td><td>3</td></tr>
+      <tr><td>Analisi di mercato, segmenti e competitor</td><td>10</td></tr>
+      <tr><td>Strategia SEO, keyword research e mappa pagine</td><td>14</td></tr>
+      <tr><td>Audit tecnico e checklist di priorità</td><td>6</td></tr>
+      <tr><td>Architettura ecommerce e catalogo</td><td>8</td></tr>
+      <tr><td>Strategia B2B</td><td>6</td></tr>
+      <tr><td>Misurazione e KPI</td><td>3</td></tr>
+      <tr><td>Documento, roadmap e presentazione</td><td>5</td></tr>
+      <tr class="tot"><td>Totale</td><td>55</td></tr>
+    </table>
+
+    <ul class="clean">
+      <li>Analisi di mercato, segmenti B2C/B2B e fino a 6 competitor</li>
+      <li>Keyword research, cluster SEO e mappa delle pagine prioritarie</li>
+      <li>Audit tecnico ordinato per priorità, con checklist per lo sviluppo</li>
+      <li>Architettura ecommerce: struttura del catalogo, categorie, navigazione</li>
+      <li>Opportunità B2B e struttura generale dell'area "Progetti su misura"</li>
+      <li>KPI, eventi da misurare e tracking plan essenziale</li>
+      <li>Roadmap prioritaria e presentazione finale</li>
+    </ul>
+  </section>
+
+  <!-- PACCHETTO 2 -->
+  <section class="p2">
+    <div class="sec-head">
+      <h2>Pacchetto 2 · Strategia clienti e conversione</h2>
+    </div>
+    <p class="obiettivo">Aggiunge alle Fondamenta l'analisi dei clienti e dei loro percorsi decisionali: bisogni, dubbi e comportamenti tradotti in indicazioni operative per sito, ecommerce e B2B. Include tutto il Pacchetto 1.</p>
+
+    <table>
+      <tr><th>Attività extra</th><th>Ore stimate</th></tr>
+      <tr><td>Incontro con i titolari e analisi preliminare su clienti/ordini</td><td>2,5</td></tr>
+      <tr><td>Creazione di 3 buyer personas</td><td>3</td></tr>
+      <tr><td>Competitor aggiuntivi via customer journey</td><td>1,5</td></tr>
+      <tr><td>Keyword research ampliata per persona/fase</td><td>2</td></tr>
+      <tr><td>Costruzione di 3 customer journey</td><td>2,5</td></tr>
+      <tr><td>Matrice bisogni, obiezioni e CTA</td><td>1</td></tr>
+      <tr><td>Traduzione in requisiti operativi</td><td>2,5</td></tr>
+      <tr class="tot"><td>Totale extra</td><td>15</td></tr>
+      <tr class="tot"><td>Totale Pacchetto 2</td><td>70</td></tr>
+    </table>
+
+    <p style="font-size:14.5px;max-width:640px;margin-bottom:16px;font-weight:300;"><strong>3 buyer personas</strong>: consumatore finale, architetto/interior designer, buyer aziendale, con obiettivi, obiezioni, prove necessarie e CTA. <strong>3 customer journey completi</strong>, dalla scoperta alla relazione post acquisto.</p>
+
+    <ul class="clean">
+      <li>Fino a 8 competitor complessivi, analizzati anche via customer journey</li>
+      <li>3 buyer personas strutturate e 3 customer journey completi</li>
+      <li>Keyword research ampliata per pubblico e fase decisionale</li>
+      <li>Tutto tradotto in requisiti per navigazione, pagine, schede prodotto, form ed eventi</li>
+    </ul>
+
+    <p class="note">Le buyer personas si basano su dati aziendali, incontri con i titolari e analisi di mercato/competitor; non includono interviste o ricerche dirette su clienti esterni.</p>
+  </section>
+
+  <!-- CONFRONTO -->
+  <section>
+    <div class="sec-head"><h2>Confronto rapido</h2></div>
+    <table class="confronto">
+      <tr><th></th><th>Pacchetto 1</th><th>Pacchetto 2</th></tr>
+      <tr><td>Investimento</td><td>2.750 €</td><td>3.500 €</td></tr>
+      <tr><td>Ore stimate</td><td>55</td><td>70</td></tr>
+      <tr><td>Competitor analizzati</td><td>max 6</td><td>max 8</td></tr>
+      <tr><td>Buyer personas</td><td>segmenti generali</td><td>3 profili strutturati</td></tr>
+      <tr><td>Customer journey</td><td>assente</td><td>3 percorsi completi</td></tr>
+    </table>
+
+    <div class="sintesi">
+      <blockquote><span class="label">Pacchetto 1</span>Cosa fare, perché farlo, in quale ordine.</blockquote>
+      <blockquote class="p2"><span class="label">Pacchetto 2 aggiunge</span>Per chi progettare, come accompagnarlo, come trasformare il suo interesse in acquisto o richiesta commerciale.</blockquote>
+    </div>
+  </section>
+
+  <!-- APPENDICE -->
+  <section>
+    <div class="sec-head"><h2>Cosa ci aspetta dopo</h2></div>
+    <p class="obiettivo">I pacchetti Fondamenta produrranno dati, priorità e indicazioni strategiche. Sulla base dei risultati sarà possibile definire le attività successive, assegnarle ai professionisti coinvolti e costruire preventivi più precisi.</p>
+
+    <div class="fase">
+      <div><span class="fase-num">1</span><h3>Dalla strategia ai brief operativi</h3></div>
+      <p>Gli insight verranno trasformati in indicazioni utilizzabili da sviluppatori, designer e copywriter.</p>
+      <ul class="clean">
+        <li>brief per il nuovo ecommerce</li>
+        <li>brief per hub e landing B2B</li>
+        <li>requisiti delle pagine categoria e prodotto</li>
+        <li>struttura di categorie, attributi e filtri</li>
+        <li>indicazioni per form, CTA e percorsi di conversione</li>
+        <li>piano delle pagine e dei contenuti prioritari</li>
+      </ul>
+    </div>
+
+    <div class="fase">
+      <div><span class="fase-num">2</span><h3>Realizzazione del nuovo sito</h3></div>
+      <p>Il team potrà implementare le priorità individuate durante l'analisi.</p>
+      <ul class="clean">
+        <li>nuovo sito ed ecommerce</li>
+        <li>correzione dei problemi SEO tecnici</li>
+        <li>nuova architettura del catalogo</li>
+        <li>area B2B e form qualificante</li>
+        <li>pagine e contenuti prioritari</li>
+        <li>tracking ecommerce e B2B</li>
+        <li>sito verificato prima della pubblicazione</li>
+      </ul>
+    </div>
+
+    <div class="fase">
+      <div><span class="fase-num">3</span><h3>Misurazione e ottimizzazione</h3></div>
+      <p>Dopo il lancio sarà possibile raccogliere dati affidabili e migliorare progressivamente il progetto.</p>
+      <ul class="clean">
+        <li>dashboard di traffico, vendite e lead</li>
+        <li>ottimizzazione di categorie e prodotti</li>
+        <li>nuovi verticali B2B e case study</li>
+        <li>miglioramento del percorso di acquisto</li>
+        <li>raccolta delle recensioni</li>
+        <li>email marketing e CRM</li>
+        <li>piano continuativo di crescita SEO</li>
+        <li>campagne pubblicitarie basate su dati misurabili</li>
+      </ul>
+    </div>
+
+    <p class="appendice-nota">Le attività successive non sono comprese nei pacchetti Fondamenta. Verranno definite e preventivate separatamente in base agli insight emersi, alle priorità commerciali e al budget disponibile.</p>
+  </section>
+
+  <footer>Documento interno · non per invio al cliente in questa forma</footer>
+
+</div>
+
+</body>
+</html>
