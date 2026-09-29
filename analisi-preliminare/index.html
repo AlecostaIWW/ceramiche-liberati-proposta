@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ceramiche Liberati · Analisi preliminare di mercato, SEO e opportunità B2B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#2E5E77;
+    --teal-dark:#244C61;
+    --teal-light:#5C8CA0;
+    --teal-tint:#DCE9EC;
+    --mint:#EAF2EE;
+    --paper:#FFFFFF;
+    --ink:#1F3A46;
+    --ink-soft:#4E6F7E;
+    --muted:#8BA3AD;
+    --line:#D3E1DD;
+    --warn-bg:#FFF7E8;
+    --warn-line:#E7C98A;
+    --warn-ink:#7A5A1C;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:24px;}
+  body{
+    margin:0;
+    background:var(--mint);
+    color:var(--ink);
+    font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-weight:300;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:inherit;margin:0;color:var(--teal);}
+  a{color:inherit;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px;}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(180deg,var(--teal) 0%,var(--teal-dark) 100%);
+    color:#fff;
+    padding:64px 0 120px;
+  }
+  .hero-logo{height:42px;width:auto;display:block;margin-bottom:34px;}
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:#A9CFC6;font-weight:500;margin-bottom:16px;
+  }
+  .hero h1{
+    color:#fff;font-weight:400;
+    font-size:clamp(28px,4.6vw,44px);
+    line-height:1.2;max-width:760px;
+    letter-spacing:-.015em;
+  }
+  .hero p{
+    color:#D6E6E3;max-width:620px;
+    font-size:clamp(15.5px,1.8vw,17px);
+    margin:20px 0 0;
+  }
+
+  .facts{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:-72px;position:relative;z-index:2;
+  }
+  .fact{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    box-shadow:0 10px 30px -18px rgba(31,58,70,.45);
+  }
+  .fact .num{font-size:30px;font-weight:500;color:var(--teal);line-height:1.1;}
+  .fact .lbl{font-size:14px;color:var(--ink-soft);margin-top:6px;}
+
+  /* SECTIONS */
+  section.block{padding:72px 0 0;}
+  .sec-eyebrow{
+    font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--teal-light);font-weight:500;margin-bottom:8px;
+  }
+  .sec-title{
+    font-size:clamp(24px,3vw,31px);font-weight:500;
+    letter-spacing:-.01em;line-height:1.25;
+  }
+  .sec-intro{color:var(--ink-soft);max-width:640px;margin:12px 0 0;}
+
+  /* ACTIVITY CARDS */
+  .cards{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px;
+  }
+  .card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    display:flex;flex-direction:column;
+    border:1px solid transparent;
+    transition:border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .card:hover{
+    border-color:var(--line);
+    transform:translateY(-2px);
+    box-shadow:0 14px 30px -22px rgba(31,58,70,.5);
+  }
+  .card .icon{
+    width:46px;height:46px;border-radius:12px;
+    background:var(--teal-tint);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;
+  }
+  .card .icon svg{width:24px;height:24px;stroke:var(--teal);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .card h3{font-size:18px;font-weight:500;}
+  .card p{color:var(--ink-soft);font-size:15px;margin:8px 0 18px;flex:1;}
+  .card .more{
+    align-self:flex-start;
+    background:none;border:0;padding:0;cursor:pointer;
+    font:inherit;font-size:14px;font-weight:500;color:var(--teal);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .card .more svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform .2s;}
+  .card .more:hover svg{transform:translateX(3px);}
+
+  /* ALERT */
+  .alert{
+    margin-top:22px;
+    display:flex;gap:16px;
+    background:var(--warn-bg);
+    border:1px solid var(--warn-line);
+    border-radius:var(--radius);
+    padding:20px 22px;
+  }
+  .alert svg{flex-shrink:0;width:24px;height:24px;stroke:var(--warn-ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px;}
+  .alert strong{display:block;color:var(--warn-ink);font-weight:500;margin-bottom:4px;}
+  .alert p{margin:0;font-size:15px;color:#6B5423;}
+
+  /* TIMELINE */
+  .timeline{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;
+    position:relative;
+  }
+  .step{
+    background:var(--paper);border-radius:var(--radius);padding:24px;
+    position:relative;
+  }
+  .step .n{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--teal);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:500;margin-bottom:14px;
+  }
+  .step h3{font-size:17px;font-weight:500;}
+  .step p{margin:6px 0 0;font-size:14.5px;color:var(--ink-soft);}
+  .branch{display:grid;gap:10px;margin-top:14px;}
+  .branch div{
+    background:var(--mint);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink-soft);
+  }
+  .branch b{display:block;color:var(--teal);font-weight:500;font-size:13px;}
+
+  /* SCOPE */
+  .scope{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px;}
+  .scope-col{background:var(--paper);border-radius:var(--radius);padding:26px;}
+  .scope-col h3{font-size:17px;font-weight:500;margin-bottom:16px;}
+  .scope-col.out{background:transparent;border:1px dashed #BFD2CD;}
+  .scope-col.out h3{color:var(--ink-soft);}
+  .checks{list-style:none;margin:0;padding:0;}
+  .checks li{
+    display:flex;gap:12px;align-items:flex-start;
+    font-size:15px;padding:8px 0;border-bottom:1px solid var(--mint);
+  }
+  .checks li:last-child{border-bottom:0;}
+  .checks svg{flex-shrink:0;width:20px;height:20px;margin-top:3px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .in .checks svg{stroke:var(--teal);}
+  .out .checks li{color:var(--ink-soft);border-bottom-color:#DDE8E4;}
+  .out .checks svg{stroke:var(--muted);}
+
+  /* INVEST */
+  .invest{
+    margin-top:30px;
+    background:var(--teal);
+    border-radius:calc(var(--radius) + 4px);
+    color:#fff;
+    padding:40px 40px;
+    display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;
+  }
+  .invest .lbl{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#A9CFC6;font-weight:500;}
+  .invest .val{font-size:clamp(42px,6vw,58px);font-weight:500;line-height:1.05;margin-top:4px;}
+  .invest p{margin:0;color:#D6E6E3;font-size:15.5px;max-width:460px;}
+  .invest p + p{margin-top:12px;}
+  .invest p strong{color:#fff;font-weight:500;}
+
+  /* ACCORDION */
+  .acc-toolbar{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;}
+  .toggle-all{
+    background:var(--paper);border:1px solid var(--line);
+    color:var(--teal);font:inherit;font-size:14px;font-weight:500;
+    padding:10px 18px;border-radius:999px;cursor:pointer;
+    transition:background .2s,border-color .2s;
+  }
+  .toggle-all:hover{border-color:var(--teal-light);}
+  .acc{margin-top:26px;display:grid;gap:10px;}
+  .acc-item{
+    background:var(--paper);border-radius:var(--radius);
+    border:1px solid transparent;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  .acc-item.open{border-color:var(--line);box-shadow:0 12px 26px -22px rgba(31,58,70,.5);}
+  .acc-btn{
+    width:100%;background:none;border:0;cursor:pointer;
+    font:inherit;text-align:left;color:var(--ink);
+    display:flex;align-items:center;gap:18px;
+    padding:20px 22px;min-height:64px;
+  }
+  .acc-btn .idx{font-size:13px;font-weight:500;color:var(--teal-light);width:24px;flex-shrink:0;}
+  .acc-btn .t{flex:1;font-size:16.5px;font-weight:500;}
+  .acc-btn .chev{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--mint);flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .3s ease, background .2s;
+  }
+  .acc-btn .chev svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .acc-item.open .chev{transform:rotate(180deg);background:var(--teal-tint);}
+  .acc-btn:focus-visible,.toggle-all:focus-visible,.card .more:focus-visible{
+    outline:2px solid var(--teal-light);outline-offset:3px;border-radius:10px;
+  }
+  .acc-panel{
+    display:grid;grid-template-rows:0fr;
+    transition:grid-template-rows .35s ease;
+  }
+  .acc-item.open .acc-panel{grid-template-rows:1fr;}
+  .acc-panel > div{overflow:hidden;}
+  .acc-body{
+    padding:0 22px 24px 64px;
+    color:var(--ink-soft);font-size:15px;max-width:780px;
+  }
+  .acc-body p{margin:0 0 12px;}
+  .acc-body p:last-child{margin-bottom:0;}
+  .acc-body ul{list-style:none;margin:4px 0 14px;padding:0;}
+  .acc-body li{position:relative;padding-left:18px;margin-bottom:6px;}
+  .acc-body li::before{
+    content:"";position:absolute;left:0;top:10px;
+    width:6px;height:6px;border-radius:50%;background:var(--teal-light);
+  }
+  .acc-body .note{
+    background:var(--warn-bg);border-left:3px solid var(--warn-line);
+    padding:12px 14px;border-radius:0 10px 10px 0;color:#6B5423;
+  }
+
+  footer{
+    margin-top:80px;padding:28px 0 40px;
+    border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-soft);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width:820px){
+    .timeline{grid-template-columns:1fr;}
+    .invest{grid-template-columns:1fr;gap:18px;padding:32px 26px;}
+  }
+  @media (max-width:680px){
+    .facts{grid-template-columns:1fr;gap:10px;margin-top:-64px;}
+    .fact{padding:18px 20px;display:flex;align-items:baseline;gap:14px;}
+    .fact .num{font-size:24px;min-width:70px;}
+    .fact .lbl{margin-top:0;}
+    .cards,.scope{grid-template-columns:1fr;}
+    .acc-body{padding:0 20px 22px 20px;}
+    .hero{padding:48px 0 104px;}
+    section.block{padding-top:56px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="hero-logo" src="../logo.webp" alt="Ceramiche Liberati">
+    <span class="eyebrow">Proposta per Ceramiche Liberati</span>
+    <h1>Analisi preliminare di mercato, SEO e opportunità B2B</h1>
+    <p>Prima di intervenire sul sito serve capire come Liberati è posizionata online, cosa cercano davvero privati e aziende e come si muovono i concorrenti. Un lavoro utile sia in caso di finanziamento del bando, sia per procedere con interventi mirati sul sito attuale.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="facts">
+    <div class="fact"><div class="num">4</div><div class="lbl">aree di analisi</div></div>
+    <div class="fact"><div class="num">1</div><div class="lbl">documento operativo con le priorità</div></div>
+    <div class="fact"><div class="num">450 €</div><div class="lbl">investimento complessivo</div></div>
+  </div>
+
+  <!-- ATTIVITÀ -->
+  <section class="block" id="attivita">
+    <div class="sec-eyebrow">Cosa comprende</div>
+    <h2 class="sec-title">Quattro analisi, una base concreta per decidere</h2>
+    <p class="sec-intro">Ogni attività risponde a una domanda precisa. Il dettaglio completo di ciascuna è in fondo alla pagina.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div>
+        <h3>Ricerca parole chiave</h3>
+        <p>Cosa cercano online privati e aziende, organizzato per area di business, tipo di cliente e intenzione di ricerca, con focus su B2B e progetti su misura.</p>
+        <button class="more" data-target="acc-kw">Vedi il dettaglio <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="8" width="7" height="12" rx="1.5"/></svg></div>
+        <h3>Analisi dei concorrenti</h3>
+        <p>Come si presentano, cosa comunicano, quali mercati presidiano e dove c'è spazio per differenziarsi.</p>
+        <button class="more" data-target="acc-comp">Vedi il dettaglio <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01"/></svg></div>
+        <h3>Opportunità B2B</h3>
+        <p>Per ogni settore, dalla cosmetica all'hospitality, i dati su domanda di ricerca e presenza dei concorrenti: la base su cui l'azienda sceglierà dove puntare.</p>
+        <button class="more" data-target="acc-b2b">Vedi il dettaglio <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+        <h3>Mini strategia operativa</h3>
+        <p>I dati tradotti in indicazioni pratiche: cosa valorizzare, quali pagine migliorare o creare, quali messaggi usare, cosa fare subito e cosa rimandare.</p>
+        <button class="more" data-target="acc-strat">Vedi il dettaglio <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </article>
+    </div>
+
+    <div class="alert" role="note">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <div>
+        <strong>La ricerca parole chiave è mirata, non esaustiva</strong>
+        <p>In questa fase si concentra sulle priorità strategiche e sul B2B. Non comprende un lavoro approfondito sui termini del catalogo prodotti online: in caso di bando approvato andrà integrata con una ricerca dedicata allo shop, prima di sviluppare categorie e schede prodotto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSO -->
+  <section class="block" id="processo">
+    <div class="sec-eyebrow">Come funziona</div>
+    <h2 class="sec-title">Dall'analisi alle decisioni</h2>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Analisi</h3>
+        <p>Studio delle ricerche online, dei concorrenti e delle opportunità verso aziende e professionisti.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>Documento</h3>
+        <p>Un documento sintetico con opportunità, pagine e contenuti prioritari e indicazioni per i primi interventi.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>Decisioni</h3>
+        <p>Le priorità diventano la base per i passi successivi, in entrambi gli scenari:</p>
+        <div class="branch">
+          <div><b>Con il bando</b>Base già pronta per progettare il nuovo sito con maggiore precisione.</div>
+          <div><b>Senza il bando</b>Interventi più piccoli e mirati sul sito attuale, partendo da quelli a maggior potenziale.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERIMETRO -->
+  <section class="block" id="perimetro">
+    <div class="sec-eyebrow">Perimetro</div>
+    <h2 class="sec-title">Cosa ricevi, e cosa resta fuori</h2>
+
+    <div class="scope">
+      <div class="scope-col in">
+        <h3>Nel documento finale</h3>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Panoramica delle principali opportunità di mercato</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Analisi sintetica dei concorrenti selezionati</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Parole chiave ricercate e organizzate</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Aree B2B più interessanti</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Pagine e contenuti prioritari</li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>Indicazioni operative e priorità per le attività successive</li>
+        </ul>
+      </div>
+      <div class="scope-col out">
+        <h3>Non compreso in questa fase</h3>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Modifiche tecniche o grafiche al sito</li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Interventi sullo shop</li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Ricerca parole chiave approfondita sul catalogo ecommerce</li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Scrittura completa dei contenuti</li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Realizzazione di nuove pagine</li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Campagne pubblicitarie</li>
+          <li><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>Implementazione degli interventi individuati</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTIMENTO -->
+  <section class="block" id="investimento">
+    <div class="invest">
+      <div>
+        <div class="lbl">Investimento complessivo</div>
+        <div class="val">450 €</div>
+      </div>
+      <div>
+        <p>Un lavoro che resta utile <strong>indipendentemente dall'esito del bando</strong>: raccoglie dati reali e crea le fondamenta per ogni intervento successivo di comunicazione, SEO e sviluppo commerciale.</p>
+        <p>Per confermare la proposta è sufficiente rispondere alla mail con cui è stata inviata.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETTAGLIO -->
+  <section class="block" id="dettaglio">
+    <div class="acc-toolbar">
+      <div>
+        <div class="sec-eyebrow">Approfondimento</div>
+        <h2 class="sec-title">Il dettaglio, punto per punto</h2>
+      </div>
+      <button class="toggle-all" id="toggleAll" aria-pressed="false">Espandi tutto</button>
+    </div>
+
+    <div class="acc">
+
+      <div class="acc-item" id="acc-fin">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">01</span><span class="t">Finalità dell'intervento</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Prima di intervenire sul sito è importante capire come Ceramiche Liberati è attualmente posizionata online, cosa cercano i potenziali clienti e come si presentano le aziende concorrenti.</p>
+          <p>L'obiettivo è costruire una base concreta di informazioni sulla quale prendere le decisioni successive: quali aree del business valorizzare, quali contenuti migliorare, quali pagine sviluppare e su quali opportunità concentrare le risorse.</p>
+          <p>Non è un'attività legata esclusivamente al possibile finanziamento: è un lavoro preliminare necessario sia in caso di approvazione del bando, sia per procedere gradualmente con interventi mirati sul sito attuale.</p>
+          <p>I risultati permetteranno di evitare interventi basati solo su ipotesi e di definire le priorità sulla base del mercato, delle ricerche reali degli utenti e delle opportunità commerciali effettive.</p>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-kw">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">02</span><span class="t">Analisi delle parole chiave</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Verranno analizzate le ricerche effettuate online dalle persone e dalle aziende interessate a prodotti, lavorazioni e servizi simili a quelli offerti da Ceramiche Liberati. L'analisi servirà a comprendere:</p>
+          <ul>
+            <li>quali prodotti e servizi vengono cercati</li>
+            <li>quali parole vengono utilizzate dai potenziali clienti</li>
+            <li>quali ricerche esprimono un interesse commerciale</li>
+            <li>quali aree presentano maggiori opportunità</li>
+            <li>quali argomenti dovrebbero essere valorizzati sul sito</li>
+          </ul>
+          <p>Le parole chiave verranno organizzate per area di business, tipologia di cliente e intenzione di ricerca, con particolare attenzione al mercato B2B e ai progetti personalizzati.</p>
+          <p class="note">In questa fase la ricerca è mirata alle priorità strategiche e non esaustiva: non è previsto un lavoro approfondito sui singoli termini del catalogo prodotti online, che richiede tempi più ampi e ha senso solo dopo aver deciso categorie e struttura dello shop. In caso di bando approvato, questa parte andrà integrata con una ricerca dedicata al catalogo ecommerce.</p>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-comp">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">03</span><span class="t">Analisi dei concorrenti</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Verranno analizzati alcuni concorrenti e realtà di riferimento per comprendere:</p>
+          <ul>
+            <li>come presentano la propria azienda</li>
+            <li>quali prodotti e servizi mettono maggiormente in evidenza</li>
+            <li>come comunicano le lavorazioni personalizzate</li>
+            <li>quali mercati e tipologie di clienti presidiano</li>
+            <li>quali pagine utilizzano per acquisire contatti</li>
+            <li>quali opportunità risultano ancora poco presidiate</li>
+          </ul>
+          <p>L'obiettivo non è replicare quanto fatto dai concorrenti, ma individuare spazi di differenziazione e modalità più efficaci per comunicare il valore di Ceramiche Liberati.</p>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-b2b">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">04</span><span class="t">Analisi delle opportunità B2B</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Una parte specifica del lavoro sarà dedicata alle possibilità di sviluppo verso aziende e professionisti. Non si tratta di un'analisi separata, ma del punto in cui convergono la ricerca delle parole chiave e lo studio dei concorrenti.</p>
+          <p>Per ogni settore verranno raccolti due tipi di dati:</p>
+          <ul>
+            <li><strong>la domanda di ricerca:</strong> se e come aziende e professionisti cercano online prodotti e lavorazioni di quel tipo</li>
+            <li><strong>il presidio dei concorrenti:</strong> su quali settori puntano, con quali pagine, progetti e strumenti di contatto, come segnale concreto dell'esistenza di un mercato</li>
+          </ul>
+          <p>I settori analizzati comprenderanno, tra gli altri:</p>
+          <ul>
+            <li>produzioni ceramiche personalizzate</li>
+            <li>food, beverage e packaging</li>
+            <li>architetti e interior designer</li>
+            <li>hospitality e ristorazione</li>
+            <li>cosmetica</li>
+            <li>gadget e regali aziendali</li>
+            <li>premi, opere e forniture istituzionali</li>
+            <li>piccole serie e produzioni su commissione</li>
+          </ul>
+          <p>Il risultato sarà un quadro dei settori con i dati raccolti per ciascuno. Sulla base di questo quadro, e della conoscenza che l'azienda ha delle proprie capacità produttive e dei propri clienti, sarà Ceramiche Liberati a decidere su quali settori puntare.</p>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-strat">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">05</span><span class="t">Mini strategia operativa</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>I dati raccolti verranno trasformati in indicazioni pratiche e ordinate per priorità. La mini strategia indicherà:</p>
+          <ul>
+            <li>le aree di business da valorizzare</li>
+            <li>i pubblici B2B prioritari</li>
+            <li>le pagine esistenti da migliorare</li>
+            <li>le eventuali nuove pagine da sviluppare</li>
+            <li>i contenuti più importanti da preparare</li>
+            <li>i messaggi e gli elementi di fiducia da mettere in evidenza</li>
+            <li>le azioni fondamentali da realizzare sul sito</li>
+            <li>le attività che possono essere rimandate al progetto completo</li>
+          </ul>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-ris">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">06</span><span class="t">Risultato del lavoro</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Al termine dell'attività verrà consegnato un documento sintetico contenente:</p>
+          <ul>
+            <li>panoramica delle principali opportunità di mercato</li>
+            <li>analisi sintetica dei concorrenti selezionati</li>
+            <li>ricerca e organizzazione delle parole chiave</li>
+            <li>individuazione delle aree B2B più interessanti</li>
+            <li>proposta delle pagine e dei contenuti prioritari</li>
+            <li>indicazioni operative per i primi interventi</li>
+            <li>priorità utilizzabili per programmare le attività successive</li>
+          </ul>
+          <p>Il documento rappresenterà la base per decidere cosa fare, in quale ordine e con quali obiettivi.</p>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-val">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">07</span><span class="t">Valore nel percorso complessivo</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Questo lavoro rimane utile indipendentemente dall'esito del bando.</p>
+          <p>In caso di finanziamento, le informazioni raccolte costituiranno una base già pronta per progettare il nuovo sito con maggiore precisione.</p>
+          <p>In assenza di finanziamento, permetteranno di programmare interventi più piccoli e mirati sul sito attuale, partendo dalle attività con il maggiore potenziale.</p>
+          <p>L'obiettivo è ottenere una prima visibilità sul mercato, raccogliere dati utili e creare le fondamenta necessarie per ogni successivo intervento di comunicazione, SEO e sviluppo commerciale.</p>
+        </div></div></div>
+      </div>
+
+      <div class="acc-item" id="acc-escl">
+        <button class="acc-btn" aria-expanded="false"><span class="idx">08</span><span class="t">Esclusioni</span><span class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="acc-panel"><div><div class="acc-body">
+          <p>Non sono compresi in questa fase:</p>
+          <ul>
+            <li>modifiche tecniche o grafiche al sito</li>
+            <li>interventi sullo shop</li>
+            <li>ricerca parole chiave approfondita sul catalogo ecommerce</li>
+            <li>scrittura completa dei contenuti</li>
+            <li>realizzazione di nuove pagine</li>
+            <li>campagne pubblicitarie</li>
+            <li>implementazione degli interventi individuati</li>
+          </ul>
+          <p>Le attività operative successive saranno definite e preventivate separatamente sulla base delle priorità emerse.</p>
+        </div></div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>Ceramiche Liberati · Analisi preliminare di mercato, SEO e opportunità B2B</footer>
+</main>
+
+<script>
+(function(){
+  var items = Array.prototype.slice.call(document.querySelectorAll('.acc-item'));
+  var toggleAll = document.getElementById('toggleAll');
+
+  function setOpen(item, open){
+    item.classList.toggle('open', open);
+    item.querySelector('.acc-btn').setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  function syncToggleAll(){
+    var allOpen = items.every(function(i){ return i.classList.contains('open'); });
+    toggleAll.textContent = allOpen ? 'Chiudi tutto' : 'Espandi tutto';
+    toggleAll.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+  }
+
+  items.forEach(function(item){
+    item.querySelector('.acc-btn').addEventListener('click', function(){
+      setOpen(item, !item.classList.contains('open'));
+      syncToggleAll();
+    });
+  });
+
+  toggleAll.addEventListener('click', function(){
+    var allOpen = items.every(function(i){ return i.classList.contains('open'); });
+    items.forEach(function(i){ setOpen(i, !allOpen); });
+    syncToggleAll();
+  });
+
+  // Card "Vedi il dettaglio": open the matching accordion item and scroll to it
+  document.querySelectorAll('.card .more').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if(!target) return;
+      setOpen(target, true);
+      syncToggleAll();
+      target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
