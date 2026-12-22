@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ceramiche Liberati · Sintesi dell'analisi</title><style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--ink2:#6e6e73;--line:rgba(0,0,0,.08);--acc:#b5542c;--acc2:#7a3416;--tint:#fbf3ee;--r:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0;-webkit-font-smoothing:antialiased}
+main{max-width:1040px;margin:0 auto;padding:40px 24px 96px}
+header{padding:8px 4px 28px}
+header h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+header p{margin:10px 0 0;color:var(--ink2);font-size:17px}
+nav{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px 12px;margin:0 -12px 36px;
+  background:rgba(245,245,247,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--line)}
+nav a{display:flex;align-items:center;gap:7px;min-width:0;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:980px;
+  background:rgba(255,255,255,.8);border:1px solid var(--line);transition:background .2s,color .2s}
+nav a b{flex:none;width:20px;height:20px;border-radius:50%;background:var(--tint);color:var(--acc2);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+nav a span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav a:hover{background:#fff;color:var(--acc)} nav a:active{transform:scale(.97)}
+nav a.on{background:var(--ink);color:#fff;border-color:var(--ink)} nav a.on b{background:rgba(255,255,255,.18);color:#fff}
+@media screen and (max-width:860px){nav{display:flex;overflow-x:auto;scrollbar-width:none} nav a{flex:none} nav a span{overflow:visible}}
+section{background:var(--card);border-radius:28px;padding:12px 44px 36px;margin-bottom:40px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(0,0,0,.06)}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.02em;font-weight:700;margin:32px 0 20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h3{font-size:22px;line-height:1.2;letter-spacing:-.012em;font-weight:650;margin:48px 0 12px;padding-top:28px;border-top:1px solid var(--line)}
+h2+h3,h2+p+h3{border-top:0;padding-top:0}
+h4{font-size:17px;font-weight:600;margin:28px 0 8px}
+a{color:var(--acc2);text-decoration-thickness:1px;text-underline-offset:2px}
+.tw{overflow-x:auto;margin:14px 0;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top;text-align:left}
+th{background:#fafafa;font-weight:600;font-size:13px;color:var(--ink2);letter-spacing:.01em}
+tr:last-child td{border-bottom:0} td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+details{margin:12px 0;border-radius:14px;background:#fafafa;border:1px solid var(--line);padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 28px 12px 0;color:var(--ink);list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:rotate(45deg);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
+summary:active{opacity:.7}
+p.sub{font-weight:600;margin-top:24px}
+p.note{font-size:13px;color:var(--ink2);margin:4px 0 20px}
+code{background:#f0f0f2;padding:1px 5px;border-radius:5px;font-size:88%}
+
+/* Come raccolgono le richieste: un blocco per concorrente */
+details.comp{background:var(--card);border:0;border-radius:var(--r);padding:0;margin:16px 0;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 4px 16px rgba(0,0,0,.05);transition:box-shadow .25s}
+details.comp:hover{box-shadow:0 0 0 1px rgba(0,0,0,.12),0 8px 28px rgba(0,0,0,.08)}
+details.comp>summary{display:flex;align-items:center;gap:14px;padding:18px 52px 18px 22px;font-weight:400;color:var(--ink2);font-size:15px}
+details.comp>summary::after{right:24px}
+details.comp>summary .ini{flex:none;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--acc2);display:grid;place-items:center;font-weight:700;font-size:16px;letter-spacing:-.01em}
+details.comp>summary .tt{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+details.comp>summary strong{color:var(--ink);font-size:18px;font-weight:650;letter-spacing:-.01em}
+details.comp[open]>summary{background:var(--tint);border-bottom:1px solid var(--line)}
+details.comp.self .ini{background:var(--ink);color:#fff}
+details.comp.self[open]>summary{background:#f0f0f2}
+.tag{margin-left:auto;flex:none;font-size:12px;font-weight:500;color:var(--ink2);background:rgba(0,0,0,.05);border-radius:980px;padding:3px 10px}
+@media screen and (max-width:559px){details.comp>summary{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:12px;padding-left:16px}
+  details.comp>summary strong{overflow-wrap:anywhere} details.comp>summary .tag{grid-column:2;justify-self:start;margin:6px 0 0}}
+.steps{display:flex;flex-direction:column;gap:12px;padding:18px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;padding:18px 20px;background:var(--bg);border-radius:14px}
+.step.noimg,.step.wide{grid-template-columns:minmax(0,1fr)}
+.step>*,.shots figure{min-width:0}
+.step .txt{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-content:start}
+.step .txt>*{grid-column:2} .step .txt>.num{grid-column:1;grid-row:1/span 2}
+.step .txt p{margin:0 0 10px;overflow-wrap:anywhere}
+.num{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+ul.urls{list-style:none;padding:0;margin:2px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+ul.urls li{max-width:100%;min-width:0} ul.urls a{display:inline-block;max-width:100%;word-break:break-all;vertical-align:top;font:12.5px/1.2 ui-monospace,"SF Mono",Menlo,monospace;color:var(--acc2);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:980px;padding:5px 11px}
+@media screen and (max-width:560px){ul.urls a{border-radius:12px;line-height:1.4}}
+ul.urls a::before{content:"↗ ";font-family:-apple-system,sans-serif;color:var(--ink2)}
+ul.urls a:hover{border-color:var(--acc);background:var(--tint)}
+.shots{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-content:start}
+.step.wide .shots{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.shots figure{margin:0;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),0 2px 8px rgba(0,0,0,.06)}
+.shots a{display:block} .shots img{width:100%;max-width:100%;display:block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shots a:hover img{transform:scale(1.02)}
+.step.wide .shots img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.shots figcaption{font-size:12.5px;padding:8px 12px;color:var(--ink2)}
+.divider{display:flex;align-items:center;gap:12px;margin:28px 0 8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* Stesso stile per tutto il report */
+.eyebrow{margin:36px 0 -14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.eyebrow+h2{margin-top:18px}
+.hn.dot{min-width:12px;width:12px;height:12px;padding:0;border-radius:50%;background:var(--acc)}
+h3{display:flex;align-items:center;gap:12px}
+.hn{flex:none;min-width:38px;height:28px;padding:0 9px;border-radius:9px;background:var(--tint);color:var(--acc2);display:inline-grid;place-items:center;
+  font-size:13.5px;font-weight:650;letter-spacing:0;font-variant-numeric:tabular-nums}
+details.comp .body{padding:16px 22px 20px}
+details.riep th.n{white-space:normal}
+@media screen and (max-width:860px){
+  details.riep{padding:0 12px}
+  .riep table,.riep tbody,.riep tr,.riep td{display:block}
+  .riep thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .riep tr{padding:12px;border-bottom:1px solid var(--line);background:#fff}
+  .riep tr:last-child{border:0}
+  .riep td{padding:3px 0;border:0;overflow-wrap:anywhere}
+  .riep td:first-child{font-weight:650;font-size:16px}
+  .riep td[data-label]::before{content:attr(data-label);display:block;text-align:left;color:var(--ink2);font-size:13px;font-weight:400;white-space:normal}
+  .riep td.n{display:flex;justify-content:space-between;gap:12px}
+  .riep td:empty{display:none}
+}
+details.comp .body>p:first-child{margin-top:0}
+details.comp .body .tw{margin:12px 0 0;background:#fff}
+ul.rows,ol.rows{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:8px;counter-reset:r}
+ul.rows>li,ol.rows>li{position:relative;background:var(--bg);border-radius:14px;padding:14px 18px 14px 52px}
+ul.rows>li::before{content:"";position:absolute;left:22px;top:24px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+ol.rows>li{counter-increment:r}
+ol.rows>li::before{content:counter(r);position:absolute;left:14px;top:13px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:650}
+ul.rows li ul{margin:8px 0 0;padding-left:18px} ul.rows li ul li{margin:3px 0}
+.callout{background:var(--tint);border-radius:14px;padding:16px 20px;margin:18px 0;box-shadow:inset 3px 0 0 var(--acc)}
+.callout.val{background:#f0f0f2;box-shadow:inset 3px 0 0 var(--ink)}
+@media screen and (max-width:760px){section{padding:8px 20px 28px;border-radius:22px}.step{grid-template-columns:minmax(0,1fr)}.steps{padding:12px}ul.rows>li,ol.rows>li{padding-left:44px}}
+/* Punto 4: schede settore */
+.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 8px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:14px;background:var(--bg);color:var(--ink);text-decoration:none;transition:background .2s,transform .1s}
+.tile:hover{background:var(--tint)} .tile:active{transform:scale(.98)}
+.tile strong{font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.005em}
+.badge{align-self:flex-start;flex:none;font-size:12px;font-weight:650;letter-spacing:.02em;border-radius:980px;padding:3px 10px}
+.badge.alta{background:var(--acc);color:#fff} .badge.media{background:#e8e8ed;color:var(--ink)} .badge.bassa{background:#fff;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+article.sett{margin:18px 0;border-radius:var(--r);background:var(--card);box-shadow:0 0 0 1px var(--line),0 4px 16px rgba(0,0,0,.05);overflow:hidden}
+article.sett .sh{display:flex;align-items:center;gap:12px;padding:18px 22px;background:var(--tint);border-bottom:1px solid var(--line)}
+article.sett h3{margin:0;padding:0;border:0;font-size:20px;flex:1;min-width:0}
+article.sett .sh .tag{margin-left:0}
+article.sett .why{margin:0;padding:16px 22px 4px;font-size:16.5px;font-weight:500}
+article.sett .cols{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;padding:8px 22px 22px}
+article.sett h5{margin:12px 0 8px;font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+table.kw{font-size:14px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+table.kw th{white-space:nowrap}
+td.pos.np{color:var(--ink2)} td.pos.top{color:var(--acc2);font-weight:650}
+ul.mini{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+ul.mini li{position:relative;padding-left:16px} ul.mini li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+@media screen and (max-width:860px){.overview{grid-template-columns:repeat(2,minmax(0,1fr))}article.sett .cols{grid-template-columns:1fr}}
+/* Punto 5: schede da tabella */
+.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+article.sett.mini{margin:0;display:flex;flex-direction:column}
+article.sett.mini .sh{padding:14px 18px}
+article.sett.mini h4{margin:0;flex:1;min-width:0;font-size:16.5px;font-weight:650;letter-spacing:-.008em;line-height:1.3}
+article.sett.mini .chips{display:flex;flex-wrap:wrap;gap:6px;padding:12px 18px 0}
+.chip{font-size:12.5px;font-weight:550;background:var(--bg);border-radius:980px;padding:4px 10px;font-variant-numeric:tabular-nums}
+article.sett.mini .fb{padding:10px 18px 16px;font-size:15px}
+article.sett.mini .why{padding:0;margin:4px 0 8px;font-size:15.5px}
+article.sett.mini .fld h5{margin:10px 0 4px}
+article.sett.mini .fld p{margin:0}
+.cardgrid>article:last-child:nth-child(odd){grid-column:1/-1}
+@media screen and (max-width:860px){.cardgrid{grid-template-columns:1fr}}
+article.sett.pag h4{margin:0;flex:1;min-width:0;font-size:19px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+article.sett.pag .cols{padding-top:4px;font-size:15px}
+article.sett.pag .cols p{margin:0}
+article.sett.pag .ask{margin-top:14px;padding:2px 14px 12px;border-radius:12px;background:var(--bg)}
+article.sett.pag p.ob{font-weight:600;font-size:16px}
+article.sett.pag table.kw{width:100%}
+article.sett.pag table.kw :is(th,td){padding:8px 9px}
+@media(min-width:861px){article.sett.pag .cols{grid-template-columns:1fr 1.25fr}}
+article.sett.pag .why{font-size:15px;color:var(--ink2)}
+@media screen and (max-width:860px){article.sett.pag .cols{grid-template-columns:minmax(0,1fr)} article.sett.pag .cols>div{min-width:0} article.sett.pag table.kw{table-layout:auto;overflow-wrap:anywhere}}
+@media screen and (max-width:560px){details.comp .body{padding:12px 10px 14px} article.sett.pag .cols{padding-left:16px;padding-right:16px} article.sett.pag table.kw :is(th,td){padding:8px 6px} article.sett.pag td.pos{white-space:normal}}
+@media screen and (max-width:400px){
+  article.sett .sh{flex-wrap:wrap;gap:8px;padding:14px 16px}
+  article.sett .sh h4{flex:1 1 144px;overflow-wrap:anywhere}
+  article.sett .why{padding-left:16px;padding-right:16px}
+  article.sett.pag table.kw,table.kw tbody{display:block}
+  table.kw thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.kw tr{display:grid;grid-template-columns:1fr 1fr;padding:9px 10px;gap:3px;border-bottom:1px solid var(--line)}
+  table.kw tr:last-child{border-bottom:0}
+  article.sett.pag table.kw td{padding:0;text-align:left;border:0;white-space:normal}
+  table.kw td:first-child{grid-column:1/-1;font-weight:600}
+  table.kw td.n::before{display:block;font-size:12px;color:var(--ink2)}
+  table.kw td:nth-child(2)::before{content:"Al mese"}
+  table.kw td:nth-child(3)::before{content:"Posizione"}
+}
+/* Punto 5: sottosezioni in riquadri separati */
+.punto{margin-bottom:40px} .punto section{margin-bottom:16px}
+.punto section>h3:first-child{margin-top:24px;padding-top:0;border-top:0}
+.punto section.bonus{background:var(--tint);border:2px dashed rgba(181,84,44,.4);box-shadow:none}
+.bonus .hn{background:var(--acc);color:#fff}
+.bonus ul.rows{gap:4px;margin:8px 0} .bonus ul.rows>li{background:#fff;padding-top:9px;padding-bottom:9px} .bonus ul.rows>li::before{top:19px}
+.punto section.ramo{background:var(--ink);color:#f5f5f7;margin-top:36px}
+.ramo h3.ramo{font-size:clamp(23px,3vw,30px);line-height:1.15} .ramo .hn{background:var(--acc);color:#fff}
+.ramo a{color:#ffb894} .ramo ol.rows>li{background:rgba(255,255,255,.08)} .ramo strong{color:#fff}
+/* Punto 6: schema traffico e conversione */
+.proc{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,2fr);margin:26px 0 12px;row-gap:14px}
+.pz{border-radius:var(--r);padding:18px 20px 20px}
+.pz h4{margin:0 0 12px;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.pz.traf{background:#f0f0f2} .pz.conv{background:var(--tint)} .pz.conv h4{color:var(--acc2)}
+.pfr{display:grid;place-items:center} .pfr::before{content:"";width:12px;height:12px;border-top:3px solid var(--acc);border-right:3px solid var(--acc);transform:translateX(-3px) rotate(45deg)}
+.vie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.via{display:flex;flex-direction:column} .via>p{margin:0 0 12px;font-size:14.5px;line-height:1.4;color:var(--ink2);min-height:4.2em}
+.via ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.via li{position:relative;background:#fff;border-radius:12px;padding:11px 14px;font-size:15px;font-weight:600;line-height:1.35;box-shadow:0 0 0 1px var(--line)}
+.via li+li::before{content:"";position:absolute;left:50%;top:-16px;width:7px;height:7px;border-right:2px solid var(--ink2);border-bottom:2px solid var(--ink2);transform:translateX(-50%) rotate(45deg)}
+.conv .via li:last-child{background:var(--acc);color:#fff;box-shadow:none}
+.pm{grid-column:1/-1;display:flex;gap:14px;align-items:baseline;border-radius:14px;padding:14px 20px;background:var(--ink);color:#fff;font-size:15px}
+@media screen and (max-width:860px){.proc{grid-template-columns:1fr}.pfr{height:26px}.pfr::before{transform:translateY(-3px) rotate(135deg)}.via>p{min-height:0}.pm{flex-direction:column;gap:2px}}
+@media screen and (max-width:560px){.vie{grid-template-columns:1fr}}
+/* Elenchi del punto 3 e risultati della ricerca locale */
+.cerca{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fafafa}
+.cerca label{display:block;font-weight:650;margin-bottom:8px;font-size:16px}
+.campo{display:flex;align-items:center;background:#fff;border-radius:10px;border:1px solid #aaa;padding:0 10px 0 14px;gap:10px}
+.campo:focus-within{outline:2px solid var(--acc2);outline-offset:1px}
+.campo input{border:0;outline:none;padding:11px 0;color:var(--ink);font:inherit;font-size:16px;flex:1;min-width:0;background:transparent}
+.campo input::placeholder{color:var(--ink2)}.campo button{background:none;color:var(--acc2);font:inherit;font-size:24px;line-height:1;border:0;cursor:pointer;min-height:44px;min-width:40px}
+.cerca [role=status]:not(:empty){margin-top:12px;font-size:14px}
+.cerca .tw{background:#fff;margin-bottom:0}
+.ricerche small{display:block;color:var(--ink2);font-size:13px;margin-top:3px}
+.ricerche th.n{white-space:normal}
+.ricerche th:first-child{width:37%}
+.ricerche tr:focus{outline:2px solid var(--acc2);outline-offset:-2px}
+@media screen and (max-width:760px){
+  .cerca{padding:12px}.campo{padding:0 4px 0 10px;gap:4px}
+  .ricerche,.ricerche tbody{display:block}
+  .ricerche thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ricerche tbody tr:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 3px;padding:12px 9px;border-bottom:1px solid var(--line)}
+  .ricerche tbody tr:last-child{border:0}
+  .ricerche td{border:0;padding:0;overflow-wrap:anywhere}
+  .ricerche td:first-child{grid-column:1/-1;font-weight:600}
+  .ricerche small{font-weight:400}
+  .ricerche td.n{text-align:left;white-space:normal;font-size:13px}
+  .ricerche td.n::before{content:attr(data-label);display:block;color:var(--ink2);font-size:12px}
+}
+@media print{.cerca{display:none}}
+@media screen and (max-width:600px){
+  .ricerche tbody tr:not([hidden]){display:block}
+  .ricerche td.n{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:6px;white-space:nowrap}
+  .ricerche td.n::before{white-space:normal}
+}
+/* Colonne a schermo largo e in stampa. Su telefono ogni barra occupa una riga. */
+figure.colchart{margin:22px -26px 18px}
+.colchart figcaption{padding:0 26px;margin:0 0 16px;font-size:14px;color:var(--ink2)}
+.istr{display:inline-block;margin-left:.4em}
+.ccp{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.cc{grid-row:1;display:grid;grid-template-rows:214px auto;grid-template-columns:100%;position:relative;
+  border:0;border-radius:10px;background:transparent;font:inherit;color:inherit;cursor:pointer;padding:26px 0 8px;touch-action:manipulation}
+.cbar{grid-area:1/1;display:flex;justify-content:center;align-items:end;box-shadow:0 1px var(--line)}
+.cbar i{display:block;width:24px;height:var(--val);background:var(--acc);border-radius:4px 4px 0 0}
+.cv{grid-area:1/1;position:relative;align-self:end;bottom:var(--val);font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums;padding-bottom:5px;white-space:nowrap}
+.cl{grid-area:2/1;font-size:12px;line-height:1.35;color:var(--ink2);margin-top:9px;padding:0 1px;overflow-wrap:anywhere;hyphens:manual}
+.cc[aria-expanded=true]{background:var(--tint)}
+.cc[aria-expanded=true] .cbar i{background:var(--acc2)}
+.cc[aria-expanded=true] .cl{color:var(--acc2);font-weight:600}
+.cc:focus-visible{outline:2px solid var(--acc2);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){.cc:hover{background:var(--tint)}}
+.dati{grid-row:2;grid-column:1/-1;background:var(--tint);padding:12px 16px;border-radius:12px;font-size:15px;overflow-wrap:anywhere}
+.dati strong{color:var(--acc2);margin-right:12px}
+.lettura{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:8px 0 2px}
+.lettura div+div{padding-left:18px;border-left:1px solid #e4d4ca}
+.lettura b{color:var(--acc2)}
+@media screen and (max-width:860px){
+  .lettura{display:block;margin:4px}
+  .lettura div+div{border:0;border-top:1px solid #e4d4ca;margin-top:8px;padding:8px 0 0}
+}
+@media screen and (max-width:860px){
+  figure.colchart{margin:18px 0}.colchart figcaption{padding:0;margin-bottom:8px}.istr{display:block;margin:2px 0 0}
+  .ccp{display:block}
+  .cc{width:100%;grid-template-columns:minmax(0,1fr) auto 12px;grid-template-rows:auto 6px;gap:6px 10px;
+      padding:10px 6px;text-align:left;align-items:center}
+  .cl{hyphens:none}.cl,.cv{grid-area:auto;margin:0;padding:0;font-size:14px;line-height:1.3;color:var(--ink)}
+  .cv{position:static;align-self:center;color:var(--acc2)}
+  .cc::after{content:"";grid-area:1/3;width:6px;height:6px;border:solid var(--ink2);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+  .cc[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+  .cbar{grid-area:2/1/3/-1;display:block;height:6px;background:#eeedeb;box-shadow:none;border-radius:4px}
+  .cbar i{width:var(--val);height:100%;border-radius:4px}
+  .cc[aria-expanded=true]{border-radius:10px 10px 0 0}
+  .dati{padding:2px 8px 12px;border-radius:0 0 10px 10px;font-size:14px}
+  .dati strong{display:none}
+}
+@media screen and (min-width:861px) and (max-width:940px){.cl{font-size:11px}}
+@media print{.dati,.istr{display:none!important}.cc[aria-expanded=true]{background:transparent}.cc[aria-expanded=true] .cbar i{background:var(--acc)}}
+button.altre{display:block;margin:12px auto 4px;font:inherit;font-size:14px;font-weight:600;color:var(--acc2);background:#fff;border:1px solid var(--line);border-radius:980px;padding:8px 18px;cursor:pointer;transition:background .15s,border-color .15s}
+button.altre:hover{background:var(--tint);border-color:var(--acc)} button.altre:active{transform:scale(.97)}
+button.altre:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-transparency:reduce){nav{background:var(--bg);backdrop-filter:none}}
+
+nav{grid-template-columns:repeat(7,auto)} nav a{justify-content:center}
+@media screen and (max-width:860px){nav{display:flex;overflow-x:auto} nav a{flex:none}}
+section{padding:8px 44px 28px;margin-bottom:28px} h2{margin:28px 0 18px}
+p.rif{font-size:13.5px;color:var(--ink2);margin:18px 0 0} p.rif em{font-style:normal}
+.due{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0 8px}
+.due article{background:var(--tint);border-radius:var(--r);padding:20px 22px}
+.due h3{display:block;margin:0 0 10px;padding:0;border:0;font-size:20px} .due p{margin:0}
+.due .hn{margin-bottom:12px;background:var(--acc);color:#fff}
+.num4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.num4 div{background:var(--bg);border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.num4 b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em;color:var(--acc);margin-bottom:6px}
+table.pag{font-size:15px;table-layout:fixed} table.pag th:nth-child(1){width:20%} table.pag th:nth-child(2){width:25%}
+table.pag td:first-child{font-weight:650} table.pag small{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+.via>p{min-height:0}
+@media screen and (max-width:760px){section{padding:4px 20px 24px}.due{grid-template-columns:1fr}.num4{grid-template-columns:repeat(2,minmax(0,1fr))}
+table.pag,table.pag tbody,table.pag tr,table.pag td{display:block} table.pag thead{display:none}
+table.pag tr{padding:12px 14px;border-bottom:1px solid var(--line)} table.pag tr:last-child{border:0} table.pag td{border:0;padding:3px 0}
+table.pag td:first-child{font-size:17px} table.pag td[data-l]::before{content:attr(data-l) ": ";color:var(--ink2);font-size:13px}}
+@media print{@page{margin:14mm} figure.colchart{margin:16px 0 8px} figure.colchart figcaption{padding:0} .cc{grid-template-rows:154px auto} .cl{font-size:11px} p:has(+.tw),h2+p,p.sub{break-after:avoid} p.rif{break-before:avoid} body{background:#fff;font-size:10.5pt} table.pag{font-size:9.5pt} .num4{gap:8px} .num4 div{padding:12px;font-size:9pt} main{max-width:none;padding:0} nav,#lb{display:none!important}
+section{box-shadow:none;padding:0;margin:0 0 18px} h2{break-after:avoid} tr,li,article,figure,.proc,.num4{break-inside:avoid}
+p,.rows{break-inside:avoid} p:has(+.rows){break-after:avoid}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head>
+<body><main>
+<header><h1>Ceramiche Liberati · Conclusioni e strategia</h1><p>Sintesi dell'analisi preliminare di mercato, SEO e B2B. Si legge in 5-7 minuti.</p></header>
+<nav><a href="#p1"><span>In breve</span></a><a href="#p2"><span>Oggi</span></a><a href="#p3"><span>Ricerche</span></a><a href="#p4"><span>A. Su misura</span></a><a href="#p5"><span>B. E-commerce</span></a><a href="#p6"><span>Da dove partire</span></a><a href="#p7"><span>Domande</span></a></nav>
+<section><h2 id="p1">In breve</h2><p>Questa sintesi raccoglie conclusioni e strategia. Nel report completo trovate dati, ricerche e schede di ogni pagina.</p><div class="due"><article><span class="hn">A</span><h3>Come aumentiamo i contatti per i progetti su misura?</h3><p>Portando chi cerca una lavorazione o una fornitura verso <strong>la pagina Progetti su misura, con un form</strong> che raccolga subito i dati per il preventivo. Oggi compare poco su Google e rimanda a Contatti.</p></article><article><span class="hn">B</span><h3>Come vendiamo più prodotti nell'e-commerce?</h3><p>Dando <strong>una pagina categoria a ogni tipo di prodotto</strong>. Vasi, centrotavola e barattoli oggi sono dispersi in categorie troppo ampie, e chi li cerca spesso non trova Liberati.</p></article></div></section><section><h2 id="p2">La situazione oggi</h2><div class="num4"><div><b>48</b>clic al giorno da Google, in media, fra il 5 novembre e il 12 dicembre</div><div><b>68%</b>dei clic arriva dalle schede prodotto</div><div><b>6%</b>dei clic arriva dalle categorie, più della metà da Oliere e bottiglie</div><div><b>2</b>clic in 38 giorni sulla pagina Progetti su misura</div></div><ul class="rows"><li><strong>Liberati si fa trovare per alcuni prodotti, non per ciò che sa fare su misura.</strong> Fra le schede con più clic ci sono tortellini, decalcomanie, gesso e strumenti.</li><li><strong>Per i progetti su misura l'esempio da guardare è <a href="https://www.ceramichedelweiss.it/personalizzati/" target="_blank" rel="noopener">Ceramiche Edelweiss</a>.</strong> Una sola pagina con metodo, lavori con il nome del cliente e form: è in posizione 4 su «ceramiche personalizzate», dove Liberati non compare.</li><li><strong>Per l'e-commerce l'esempio è <a href="https://www.anticaderuta.com/it/168-portaombrelli" target="_blank" rel="noopener">L'Antica Deruta</a>.</strong> Le visite arrivano dalle categorie: quella dei portaombrelli è prima su «portaombrelli ceramica».</li></ul><p class="rif"><em>Nel report completo: punti 1 e 2.</em></p></section><section><h2 id="p3">Che cosa si cerca su Google</h2><figure class="colchart" aria-label="Ricerche mensili stimate in Italia per categoria"><figcaption>Ogni barra mostra le ricerche mensili stimate su Google in Italia per categoria. In totale, 45.410 ricerche al mese per le espressioni con una stima disponibile.<span class="istr">Seleziona una barra per vedere quanto spesso compare Liberati.</span></figcaption><div class="ccp" style="--n:12"><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-0" aria-describedby="categoria-0" aria-label="Casa, 16.320 ricerche mensili stimate" style="--val:100.00000%"><span class="cl">Casa</span><span class="cv">16.320</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-0" hidden><strong>Casa</strong><div class="lettura"><div>Abbiamo raccolto <b>254 espressioni diverse</b>, come «vasi in ceramica».</div><div>Per queste espressioni stimiamo in tutto <b>16.320 ricerche al mese</b> in Italia.</div><div>Google ha mostrato Liberati <b>576 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-1" aria-describedby="categoria-1" aria-label="Cucina, 10.680 ricerche mensili stimate" style="--val:65.44118%"><span class="cl">Cucina</span><span class="cv">10.680</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-1" hidden><strong>Cucina</strong><div class="lettura"><div>Abbiamo raccolto <b>151 espressioni diverse</b>, come «piatti ceramica».</div><div>Per queste espressioni stimiamo in tutto <b>10.680 ricerche al mese</b> in Italia.</div><div>Google ha mostrato Liberati <b>591 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-2" aria-describedby="categoria-2" aria-label="Fotoceramiche e numeri civici, 5.000 ricerche mensili stimate" style="--val:30.63725%"><span class="cl">Foto&shy;ceramiche e numeri civici</span><span class="cv">5.000</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-2" hidden><strong>Fotoceramiche e numeri civici</strong><div class="lettura"><div>Abbiamo raccolto <b>77 espressioni diverse</b>, come «numero civico in ceramica».</div><div>Per <b>76 di queste espressioni</b> stimiamo in tutto <b>5.000 ricerche al mese</b> in Italia.</div><div>Per tutte le 77 espressioni, Google ha mostrato Liberati <b>453 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-3" aria-describedby="categoria-3" aria-label="Bomboniere, 3.920 ricerche mensili stimate" style="--val:24.01961%"><span class="cl">Bombo&shy;niere</span><span class="cv">3.920</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-3" hidden><strong>Bomboniere</strong><div class="lettura"><div>Abbiamo raccolto <b>103 espressioni diverse</b>, come «palloncini ceramica».</div><div>Per <b>92 di queste espressioni</b> stimiamo in tutto <b>3.920 ricerche al mese</b> in Italia.</div><div>Per tutte le 103 espressioni, Google ha mostrato Liberati <b>921 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-4" aria-describedby="categoria-4" aria-label="Natale e festività, 2.410 ricerche mensili stimate" style="--val:14.76716%"><span class="cl">Natale e festività</span><span class="cv">2.410</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-4" hidden><strong>Natale e festività</strong><div class="lettura"><div>Abbiamo raccolto <b>53 espressioni diverse</b>, come «albero di natale in ceramica».</div><div>Per <b>51 di queste espressioni</b> stimiamo in tutto <b>2.410 ricerche al mese</b> in Italia.</div><div>Per tutte le 53 espressioni, Google ha mostrato Liberati <b>328 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-5" aria-describedby="categoria-5" aria-label="Oliere e bottiglie, 1.920 ricerche mensili stimate" style="--val:11.76471%"><span class="cl">Oliere e bottiglie</span><span class="cv">1.920</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-5" hidden><strong>Oliere e bottiglie</strong><div class="lettura"><div>Abbiamo raccolto <b>54 espressioni diverse</b>, come «oliere».</div><div>Per <b>48 di queste espressioni</b> stimiamo in tutto <b>1.920 ricerche al mese</b> in Italia.</div><div>Per tutte le 54 espressioni, Google ha mostrato Liberati <b>1.014 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-6" aria-describedby="categoria-6" aria-label="Ceramiche da indossare, 1.390 ricerche mensili stimate" style="--val:8.51716%"><span class="cl">Ceramiche da indossare</span><span class="cv">1.390</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-6" hidden><strong>Ceramiche da indossare</strong><div class="lettura"><div>Abbiamo raccolto <b>32 espressioni diverse</b>, come «anello ceramica».</div><div>Per queste espressioni stimiamo in tutto <b>1.390 ricerche al mese</b> in Italia.</div><div>In 38 giorni Liberati <b>non è mai comparso</b> tra i risultati osservati per queste espressioni.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-7" aria-describedby="categoria-7" aria-label="Ceramica moderna e contemporanea, 1.270 ricerche mensili stimate" style="--val:7.78186%"><span class="cl">Ceramica moderna e contem&shy;poranea</span><span class="cv">1.270</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-7" hidden><strong>Ceramica moderna e contemporanea</strong><div class="lettura"><div>Abbiamo raccolto <b>24 espressioni diverse</b>, come «vasi ceramica design».</div><div>Per <b>23 di queste espressioni</b> stimiamo in tutto <b>1.270 ricerche al mese</b> in Italia.</div><div>Per tutte le 24 espressioni, Google ha mostrato Liberati <b>199 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-8" aria-describedby="categoria-8" aria-label="Pomelli e maniglie, 1.240 ricerche mensili stimate" style="--val:7.59804%"><span class="cl">Pomelli e maniglie</span><span class="cv">1.240</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-8" hidden><strong>Pomelli e maniglie</strong><div class="lettura"><div>Abbiamo raccolto <b>27 espressioni diverse</b>, come «pomelli ceramica».</div><div>Per <b>25 di queste espressioni</b> stimiamo in tutto <b>1.240 ricerche al mese</b> in Italia.</div><div>Per tutte le 27 espressioni, Google ha mostrato Liberati <b>352 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-9" aria-describedby="categoria-9" aria-label="Materie prime e decalcomania, 960 ricerche mensili stimate" style="--val:5.88235%"><span class="cl">Materie prime e decalco&shy;mania</span><span class="cv">960</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-9" hidden><strong>Materie prime e decalcomania</strong><div class="lettura"><div>Abbiamo raccolto <b>111 espressioni diverse</b>, come «gesso ceramico».</div><div>Per <b>31 di queste espressioni</b> stimiamo in tutto <b>960 ricerche al mese</b> in Italia.</div><div>Per tutte le 111 espressioni, Google ha mostrato Liberati <b>4.694 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-10" aria-describedby="categoria-10" aria-label="Stampa decalcomanie, 270 ricerche mensili stimate" style="--val:1.65441%"><span class="cl">Stampa decalco&shy;manie</span><span class="cv">270</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-10" hidden><strong>Stampa decalcomanie</strong><div class="lettura"><div>Abbiamo raccolto <b>24 espressioni diverse</b>, come «stampa su ceramica».</div><div>Per <b>11 di queste espressioni</b> stimiamo in tutto <b>270 ricerche al mese</b> in Italia.</div><div>Per tutte le 24 espressioni, Google ha mostrato Liberati <b>1.040 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div><button type="button" class="cc" aria-expanded="false" aria-controls="categoria-11" aria-describedby="categoria-11" aria-label="Souvenir, 30 ricerche mensili stimate" style="--val:0.18382%"><span class="cl">Souvenir</span><span class="cv">30</span><span class="cbar" aria-hidden="true"><i></i></span></button><div class="dati" id="categoria-11" hidden><strong>Souvenir</strong><div class="lettura"><div>Abbiamo raccolto <b>5 espressioni diverse</b>, come «ceramica abruzzese».</div><div>Per <b>3 di queste espressioni</b> stimiamo in tutto <b>30 ricerche al mese</b> in Italia.</div><div>Per tutte le 5 espressioni, Google ha mostrato Liberati <b>145 volte in 38 giorni</b>. Il conteggio include anche i risultati senza clic.</div></div></div></div></figure><ul class="rows"><li><strong>La domanda più ampia è su Casa e Cucina:</strong> circa 27.000 ricerche al mese sulle 45.410 collegate alle categorie. Qui Liberati compare ancora poco.</li><li><strong>Le aziende sembrano cercare l'oggetto, non il laboratorio.</strong> Un frantoio potrebbe cercare, per esempio, «bottiglie per olio personalizzate», non «ceramica per frantoi».</li><li><strong>Su misura e personalizzazione valgono circa 2.800 ricerche al mese,</strong> e oggi Liberati è quasi assente.</li></ul><p class="rif"><em>Nel report completo: punti 3 e 4.</em></p></section><section><h2 id="p4">A. Più contatti per i progetti su misura</h2><p><strong>Il primo passo è il form.</strong> Oggi il form della pagina Contatti chiede solo nome, email, sito web e messaggio. Il nuovo form inizia con «Chi sei?» e adatta le domande alla risposta. Per esempio, a un'azienda chiede quantità e data di consegna, a un laboratorio formato e numero di fogli o pezzi.</p><p>Le quattro pagine con valutazione <strong>Alta</strong>:</p><div class="tw"><table class="pag"><thead><tr><th>Pagina</th><th>Ricerca principale</th><th>Che cosa fare</th><th>Perché</th></tr></thead><tbody><tr><td>Progetti su misura</td><td data-l="Ricerca principale">ceramiche personalizzate<small>200 al mese, non presente</small></td><td data-l="Che cosa fare">Titolo con le parole cercate, servizi, casi con nome e foto, form</td><td data-l="Perché">È il centro: tutte le altre portano qui</td></tr><tr><td>Stampa decalcomanie</td><td data-l="Ricerca principale">stampa su ceramica<small>90 al mese, posizione 9,5</small></td><td data-l="Che cosa fare">Conservare la scheda, aggiungere la stampa sui pezzi e il collegamento al form</td><td data-l="Perché">È la scheda prodotto con più clic</td></tr><tr><td>Oliere e bottiglie su misura, nuova</td><td data-l="Ricerca principale">bottiglie per olio personalizzate<small>150 al mese, non presente</small></td><td data-l="Che cosa fare">Una pagina dedicata, un riquadro nella categoria, o entrambi</td><td data-l="Perché">Su alcune ricerche Liberati è già in prima pagina. Da confermare con lo storico delle richieste</td></tr><tr><td>Ceramica raku, nuova</td><td data-l="Ricerca principale">ceramica raku<small>700 al mese, posizione 12,8</small></td><td data-l="Che cosa fare">Una sola pagina che riunisca tecnica e lavori</td><td data-l="Perché">È la lavorazione più cercata</td></tr></tbody></table></div><p class="sub"><strong>Le altre pagine:</strong></p><ul class="rows"><li><strong>Media:</strong> Lavorazioni e cuerda seca, già visibili ma senza un invito a chiedere un preventivo; fotoceramiche (anche per lapidi) e numeri civici, molto cercati ma da definire insieme; ristoranti e bar, perché chi cerca non vuole per forza la ceramica.</li><li><strong>Bassa:</strong> scultura, finché non è chiaro se la fate su commissione.</li></ul><p class="rif"><em>Nel report completo: punti da 5.1 a 5.3.</em></p></section><section><h2 id="p5">B. Più vendite nell'e-commerce</h2><p><strong>Molti dei prodotti più cercati si vedono poco.</strong> Casa contiene 298 prodotti e Cucina 226, tutti insieme. In 38 giorni le schede dei vasi sono apparse circa 3.000 volte su Google e hanno ricevuto 15 clic.</p><p>La regola è <strong>un tipo di prodotto, una pagina categoria</strong>, con titolo e testo propri e due o tre schede curate per prime.</p><p>Le sette categorie con valutazione <strong>Alta</strong>:</p><div class="tw"><table class="pag"><thead><tr><th>Categoria</th><th>Ricerca principale</th><th>Che cosa fare</th><th>Perché</th></tr></thead><tbody><tr><td>Oliere e bottiglie</td><td data-l="Ricerca principale">oliere<small>300 al mese, posizione 9,6</small></td><td data-l="Che cosa fare">Titolo sulle oliere, testo su formati e usi</td><td data-l="Perché">È già la categoria con più clic</td></tr><tr><td>Vasi, nuova</td><td data-l="Ricerca principale">vasi in ceramica<small>800 al mese, non presente</small></td><td data-l="Che cosa fare">Gruppi per vasi grandi, da interno, moderni e da farmacia</td><td data-l="Perché">È il gruppo più cercato; sui vasi grandi Liberati è già in prima pagina</td></tr><tr><td>Centrotavola e fruttiere, nuova</td><td data-l="Ricerca principale">centrotavola ceramica<small>150 al mese, posizione 27,6</small></td><td data-l="Che cosa fare">Gruppi per stile e lavorazione</td><td data-l="Perché">Circa 40 prodotti, e «centrotavola moderno» è già in prima pagina</td></tr><tr><td>Barattoli e biscottiere, nuova</td><td data-l="Ricerca principale">biscottiera ceramica<small>90 al mese, posizione 15,6</small></td><td data-l="Che cosa fare">Gruppi per uso, set in evidenza</td><td data-l="Perché">Oltre 50 prodotti e molte schede già in prima pagina</td></tr><tr><td>Palloncini, nuova</td><td data-l="Ricerca principale">palloncini ceramica<small>250 al mese, posizione 3,2</small></td><td data-l="Che cosa fare">Testo su bomboniera e decorazione da parete</td><td data-l="Perché">Già in prima pagina, ma queste ricerche non portano ancora clic</td></tr><tr><td>Pomelli e maniglie</td><td data-l="Ricerca principale">pomelli ceramica<small>250 al mese, posizione 13,2</small></td><td data-l="Che cosa fare">Testo su mobili e cucina, misure e montaggio</td><td data-l="Perché">87 prodotti e pagina vicina ai primi risultati</td></tr><tr><td>Palline di Natale, nuova</td><td data-l="Ricerca principale">palline di natale in ceramica<small>80 al mese, posizione 14,4</small></td><td data-l="Che cosa fare">Gruppi per dipinte a mano, traforate e con presepe</td><td data-l="Perché">È il gruppo di Natale con più prodotti e più clic</td></tr></tbody></table></div><p class="sub"><strong>Le altre categorie:</strong></p><ul class="rows"><li><strong>Media, più concorrenza o domanda più contenuta:</strong> piatti, ciotole e insalatiere, piatti da muro.</li><li><strong>Media, pochi prodotti sul sito:</strong> lampade, portaombrelli, gioielli; tazze, tazzine e servizi da caffè, perché le tazze singole sono poche.</li><li><strong>Media, già visibili ma con domanda piccola o stagionale:</strong> poggiamestolo, profumatori e umidificatori, puntali, Natale, ceramica abruzzese (oggi Souvenir).</li><li><strong>Media, servono foto e prodotti scelti:</strong> la pagina Bomboniere e le sue nuove categorie (matrimonio; battesimo, comunione e cresima; oliere bomboniera).</li><li><strong>Bassa, pochi pezzi:</strong> vassoi e taglieri.</li></ul><p class="rif"><em>Nel report completo: punti da 5.4 a 5.6.</em></p></section><section><h2 id="p6">Da dove partire</h2><div class="proc"><div class="pz traf"><h4>Traffico</h4><div class="via"><p>Farsi trovare</p><ol><li>Cerca su Google</li><li>Trova la pagina giusta</li></ol></div></div><div class="pfr" aria-hidden="true"></div><div class="pz conv"><h4>Conversione</h4><div class="vie"><div class="via"><p>Pezzo su misura</p><ol><li>Compila il form</li><li>Riceve il preventivo</li></ol></div><div class="via"><p>Pezzo già pronto</p><ol><li>Lo mette nel carrello</li><li>Acquista</li></ol></div></div></div><div class="pm"><strong>Misurazione</strong><span>Da quali pagine arrivano richieste e acquisti</span></div></div><ol class="rows"><li><strong>Form e misurazione</strong>, pronti prima delle nuove pagine per vedere i risultati dall'inizio.</li><li><strong>Le pagine con valutazione Alta dei due rami, in parallelo.</strong> Si parte da Progetti su misura e dai prodotti che scegliete per l'e-commerce. Le palline di Natale seguono il calendario stagionale.</li><li><strong>Le pagine principali</strong> Casa, Cucina e Bomboniere, che portano alle nuove categorie.</li><li><strong>Le altre pagine</strong>, in base alle vostre risposte e ai primi risultati. Le pagine di Natale devono essere pronte entro settembre.</li></ol><p>Si può fare tutto sul sito attuale, anche senza il bando. È un ordine di lavoro, non una previsione di richieste o vendite.</p><p class="rif"><em>Nel report completo: punto 6.</em></p></section><section><h2 id="p7">Le domande per voi</h2><p>Le risposte possono cambiare l'ordine di lavoro.</p><ol class="rows"><li><strong>Che cosa vi chiedono i clienti aziendali per i progetti su misura?</strong> Quali oggetti, in che quantità e da quali settori: olio e vino, ristoranti, hotel, laboratori.</li><li><strong>Quali servizi citati sopra sono effettivamente attivi?</strong> Numeri civici, fotoceramica per lapidi, scultura su commissione.</li><li><strong>Da quali prodotti volete partire?</strong> Quasi tutti i vasi costano più di 350 euro; barattoli, tazze e palloncini sono in gran parte sotto i 50.</li><li><strong>Avete altri pezzi non caricati sul sito?</strong> Ne bastano due per aprire una categoria.</li><li><strong>Che funzione ha per voi il tortellino?</strong> Bomboniera, profumatore o oggetto per la casa?</li></ol></section>
+</main><script>const PAG=20;(function(){const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1)).closest('.punto')||document.getElementById(a.getAttribute('href').slice(1)).closest('section'));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((a,j)=>{a.classList.toggle('on',i===j);if(i===j)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});const n=links[i].parentElement;n.scrollLeft=links[i].offsetLeft-(n.clientWidth-links[i].offsetWidth)/2}})},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>io.observe(s));})();
+document.querySelectorAll('.ccp').forEach(chart=>{
+  function open(bar,show){
+    bar.setAttribute('aria-expanded',String(show));
+    document.getElementById(bar.getAttribute('aria-controls')).hidden=!show;
+  }
+  chart.addEventListener('click',event=>{
+    const bar=event.target.closest('.cc');
+    if(!bar)return;
+    const show=bar.getAttribute('aria-expanded')==='false';
+    chart.querySelectorAll('.cc[aria-expanded=true]').forEach(other=>open(other,false));
+    if(show){
+      open(bar,true);
+      const panel=document.getElementById(bar.getAttribute('aria-controls'));
+      if(panel.getBoundingClientRect().bottom>innerHeight)panel.scrollIntoView({block:'nearest'});
+    }
+  });
+  chart.addEventListener('keydown',event=>{
+    const active=chart.querySelector('.cc[aria-expanded=true]');
+    if(active && event.key==='Escape')open(active,false);
+  });
+});
+document.addEventListener('click',e=>{const b=e.target.closest('button.altre');if(!b)return;
+const rows=[...b.previousElementSibling.querySelectorAll('tr[hidden]')];rows.slice(0,PAG).forEach(r=>r.hidden=false);
+if(rows.length){
+  rows[0].tabIndex=-1;
+  rows[0].focus({preventScroll:true});
+  rows[0].scrollIntoView({block:'nearest',behavior:'instant'});
+}
+const resto=rows.length-PAG;if(resto<=0){b.remove();return}
+b.textContent=resto===1?'Mostra l’ultima ricerca':resto>PAG?`Mostra altre ${PAG} ricerche (${resto} da vedere)`:`Mostra le ultime ${resto} ricerche`;});</script></body></html>
